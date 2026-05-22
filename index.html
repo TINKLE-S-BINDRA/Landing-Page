@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ScaleUp — Learn Digital Skills That Pay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0d0d0d; --ink-mid: #3a3a3a; --ink-soft: #7a7a7a;
+    --cream: #f7f4ef; --cream-dark: #ede9e2;
+    --accent: #e8531a; --accent-dark: #c23f0e; --accent-pale: #fdeee7;
+    --teal: #1a7a6e; --teal-pale: #e3f5f2;
+    --gold: #c8870a; --gold-pale: #fef5e1;
+    --purple: #6d3acd; --purple-pale: #f0eafb;
+    --blue: #1a5fa8; --blue-pale: #e6f0fb;
+
+    --white: #ffffff;
+    --shadow: 0 2px 20px rgba(0,0,0,0.07);
+    --shadow-lg: 0 8px 48px rgba(0,0,0,0.12);
+    --r: 10px; --r-lg: 18px;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); background: var(--cream); color: var(--ink); line-height: 1.6; font-size: 16px; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(247,244,239,0.94); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--cream-dark);
+    padding: 0 5vw; display: flex; align-items: center; justify-content: space-between; height: 62px;
+  }
+  .logo { font-family: var(--font-display); font-weight: 800; font-size: 22px; letter-spacing: -0.5px; color: var(--ink); text-decoration: none; }
+  .logo span { color: var(--accent); }
+  .nav-cta { background: var(--accent); color: var(--white); font-family: var(--font-body); font-weight: 500; font-size: 14px; border: none; border-radius: 50px; padding: 9px 22px; cursor: pointer; text-decoration: none; transition: background 0.2s, transform 0.15s; }
+  .nav-cta:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 14px; color: var(--ink-mid); text-decoration: none; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero { padding: 90px 5vw 80px; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 420px; gap: 60px; align-items: center; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-pale); border: 1px solid #f5c5af; color: var(--accent-dark); font-size: 13px; font-weight: 500; border-radius: 50px; padding: 5px 14px; margin-bottom: 22px; }
+  .hero-eyebrow .dot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.85)} }
+  h1 { font-family: var(--font-display); font-size: clamp(38px, 5vw, 58px); font-weight: 800; line-height: 1.08; letter-spacing: -1.5px; color: var(--ink); margin-bottom: 22px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero-sub { font-size: 18px; color: var(--ink-mid); font-weight: 300; line-height: 1.65; max-width: 520px; margin-bottom: 36px; }
+  .hero-cta-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 44px; }
+  .btn-primary { background: var(--accent); color: var(--white); font-family: var(--font-body); font-weight: 500; font-size: 16px; border: none; border-radius: 50px; padding: 15px 34px; cursor: pointer; text-decoration: none; transition: background 0.2s, transform 0.15s, box-shadow 0.2s; display: inline-block; }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,83,26,0.3); }
+  .btn-ghost { color: var(--ink-mid); font-size: 14px; font-weight: 400; text-decoration: none; display: flex; align-items: center; gap: 6px; }
+  .btn-ghost:hover { color: var(--accent); }
+  .btn-ghost svg { width: 16px; height: 16px; }
+  .hero-trust { display: flex; align-items: center; gap: 12px; }
+  .hero-avatars { display: flex; }
+  .hero-avatar-placeholder { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--white); margin-left: -8px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; overflow: hidden; }
+  .hero-avatars .hero-avatar-placeholder:first-child { margin-left: 0; }
+  .hero-trust-text { font-size: 13px; color: var(--ink-soft); }
+  .hero-trust-text strong { color: var(--ink); font-weight: 500; }
+
+  /* HERO CARD */
+  .hero-card { background: var(--white); border-radius: var(--r-lg); box-shadow: var(--shadow-lg); overflow: hidden; }
+  .hero-card-header { background: var(--ink); padding: 28px 28px 24px; }
+  .hero-card-header p { color: rgba(255,255,255,0.6); font-size: 12px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 10px; }
+  .hero-card-header h3 { color: var(--white); font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.3; }
+  .hero-card-body { padding: 20px 28px; }
+  .module-row { display: flex; align-items: center; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--cream-dark); }
+  .module-row:last-child { border-bottom: none; }
+  .module-icon { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .module-icon svg { width: 17px; height: 17px; }
+  .module-row h4 { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 1px; }
+  .module-row p { font-size: 11px; color: var(--ink-soft); }
+  .hero-card-footer { background: var(--accent-pale); border-top: 1px solid #f5c5af; padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; }
+  .hero-card-footer p { font-size: 13px; color: var(--accent-dark); font-weight: 500; }
+  .badge-seats { background: var(--accent); color: var(--white); font-size: 11px; font-weight: 600; border-radius: 50px; padding: 3px 10px; text-transform: uppercase; letter-spacing: 0.3px; }
+
+  /* LOGOS BAR */
+  .logos-bar { background: var(--cream-dark); padding: 22px 5vw; text-align: center; }
+  .logos-bar p { font-size: 12px; color: var(--ink-soft); font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 18px; }
+  .logos-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2rem 3rem; }
+  .logo-pill { font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--ink-mid); letter-spacing: -0.3px; opacity: 0.55; }
+
+  /* SECTIONS */
+  section { padding: 80px 5vw; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-tag { display: inline-block; background: var(--teal-pale); color: var(--teal); font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; border-radius: 50px; padding: 4px 14px; margin-bottom: 14px; }
+  .section-tag.amber { background: var(--gold-pale); color: var(--gold); }
+  .section-tag.accent { background: var(--accent-pale); color: var(--accent-dark); }
+  .section-tag.purple { background: var(--purple-pale); color: var(--purple); }
+  h2 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -1px; line-height: 1.15; margin-bottom: 14px; }
+  .section-sub { font-size: 17px; color: var(--ink-mid); font-weight: 300; max-width: 560px; line-height: 1.65; margin-bottom: 48px; }
+
+  /* ── TRACKS SECTION ── */
+  .tracks { background: var(--white); }
+  .tracks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(196px, 1fr)); gap: 16px; }
+  .track-card {
+    border-radius: var(--r-lg); padding: 28px 22px; cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .track-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+  .track-icon { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+  .track-icon svg { width: 26px; height: 26px; }
+  .track-card h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+  .track-card p { font-size: 13px; color: var(--ink-soft); line-height: 1.6; margin-bottom: 16px; }
+  .track-meta { display: flex; align-items: center; justify-content: space-between; }
+  .track-pill { font-size: 11px; font-weight: 600; border-radius: 50px; padding: 3px 10px; }
+  .track-arrow { font-size: 16px; opacity: 0.5; }
+
+  /* track colour themes */
+  .track-marketing  { background: var(--accent-pale);  border-color: #f5c5af; }
+  .track-marketing  .track-icon { background: #fcd9c8; }
+  .track-marketing  .track-pill { background: var(--accent-pale); color: var(--accent-dark); }
+  .track-marketing  h3 { color: #7a2800; }
+
+  .track-ai         { background: var(--purple-pale); border-color: #d6c5f5; }
+  .track-ai         .track-icon { background: #e4d5fb; }
+  .track-ai         .track-pill { background: var(--purple-pale); color: var(--purple); }
+  .track-ai         h3 { color: #3e1a8a; }
+
+  .track-finance    { background: var(--gold-pale);   border-color: #f5d88a; }
+  .track-finance    .track-icon { background: #fdeabf; }
+  .track-finance    .track-pill { background: var(--gold-pale); color: var(--gold); }
+  .track-finance    h3 { color: #6b4200; }
+
+  .track-data       { background: var(--blue-pale);   border-color: #b5d0f0; }
+  .track-data       .track-icon { background: #cde3f8; }
+  .track-data       .track-pill { background: var(--blue-pale); color: var(--blue); }
+  .track-data       h3 { color: #0c3566; }
+
+
+  /* OUTCOMES */
+  .outcomes { background: var(--cream); }
+  .outcomes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .outcome-card { background: var(--white); border-radius: var(--r-lg); padding: 28px 24px; transition: transform 0.2s, box-shadow 0.2s; }
+  .outcome-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .outcome-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+  .outcome-icon svg { width: 24px; height: 24px; }
+  .outcome-card h3 { font-family: var(--font-display); font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .outcome-card p { font-size: 14px; color: var(--ink-mid); line-height: 1.6; }
+
+  /* CURRICULUM */
+  .curriculum { background: var(--white); }
+  .curriculum-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .module-card { background: var(--cream); border-radius: var(--r-lg); padding: 24px; display: flex; gap: 18px; align-items: flex-start; transition: box-shadow 0.2s; }
+  .module-card:hover { box-shadow: var(--shadow-lg); background: var(--white); }
+  .module-num { font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--cream-dark); line-height: 1; flex-shrink: 0; width: 36px; }
+  .module-card h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .module-card p { font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
+  .module-topics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .topic-chip { font-size: 11px; font-weight: 500; color: var(--ink-mid); background: var(--cream-dark); border: 1px solid #ddd8ce; border-radius: 50px; padding: 3px 10px; }
+
+  /* INSTRUCTOR */
+  .instructor { background: var(--cream); }
+  .instructor-inner { display: grid; grid-template-columns: 340px 1fr; gap: 60px; align-items: center; max-width: 1100px; margin: 0 auto; }
+  .instructor-img { background: var(--cream-dark); border-radius: var(--r-lg); aspect-ratio: 4/5; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; position: relative; }
+  .instructor-img-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, #ede9e2, #d6d0c7); }
+  .instructor-img-placeholder svg { width: 120px; height: 120px; opacity: 0.25; }
+  .instructor-badge { position: absolute; bottom: 20px; left: 20px; right: 20px; background: var(--white); border-radius: var(--r); padding: 14px 18px; box-shadow: var(--shadow-lg); }
+  .instructor-badge p:first-child { font-family: var(--font-display); font-size: 16px; font-weight: 700; }
+  .instructor-badge p:last-child { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 32px 0; }
+  .stat-box { text-align: center; padding: 16px; background: var(--white); border-radius: var(--r); }
+  .stat-box .num { font-family: var(--font-display); font-size: 26px; font-weight: 800; color: var(--ink); }
+  .stat-box .lbl { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+  .instructor-bio { font-size: 16px; color: var(--ink-mid); line-height: 1.75; font-weight: 300; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--white); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .testimonial-card { background: var(--cream); border-radius: var(--r-lg); padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+  .stars { color: var(--gold); font-size: 14px; letter-spacing: 1px; }
+  .testimonial-text { font-size: 15px; line-height: 1.7; color: var(--ink-mid); font-style: italic; font-weight: 300; flex: 1; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; flex-shrink: 0; }
+  .testimonial-author h4 { font-size: 14px; font-weight: 500; }
+  .testimonial-author p { font-size: 12px; color: var(--ink-soft); }
+  .result-tag { display: inline-block; font-size: 12px; font-weight: 500; border-radius: 50px; padding: 3px 10px; margin-top: 8px; }
+
+  /* PRICING */
+  .pricing { background: var(--cream); }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 960px; margin: 0 auto; }
+  .pricing-card { background: var(--white); border-radius: var(--r-lg); padding: 32px 28px; border: 2px solid transparent; transition: border-color 0.2s, box-shadow 0.2s; }
+  .pricing-card.featured { background: var(--ink); border-color: var(--accent); box-shadow: 0 12px 40px rgba(13,13,13,0.25); }
+  .pricing-card.featured h3, .pricing-card.featured .price, .pricing-card.featured .price-period, .pricing-card.featured li { color: var(--white) !important; }
+  .pricing-card.featured .price-note { color: rgba(255,255,255,0.5) !important; }
+  .popular-badge { background: var(--accent); color: var(--white); font-size: 11px; font-weight: 600; border-radius: 50px; padding: 3px 12px; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; margin-bottom: 16px; }
+  .pricing-card h3 { font-family: var(--font-display); font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+  .price { font-family: var(--font-display); font-size: 42px; font-weight: 800; line-height: 1; }
+  .price-period { font-size: 13px; color: var(--ink-soft); }
+  .price-note { font-size: 13px; color: var(--ink-soft); margin: 6px 0 22px; }
+  .pricing-card ul { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-bottom: 26px; }
+  .pricing-card li { font-size: 13px; color: var(--ink-mid); display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; }
+  .pricing-card li::before { content: '✓'; color: var(--teal); font-weight: 700; flex-shrink: 0; }
+  .pricing-card.featured li::before { color: #4dd8c8; }
+  .btn-pricing { display: block; width: 100%; text-align: center; padding: 13px; border-radius: 50px; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; border: none; transition: transform 0.15s, box-shadow 0.2s; font-family: var(--font-body); }
+  .btn-pricing:hover { transform: translateY(-2px); }
+  .btn-pricing.primary { background: var(--accent); color: var(--white); }
+  .btn-pricing.primary:hover { box-shadow: 0 8px 24px rgba(232,83,26,0.35); }
+  .btn-pricing.secondary { background: var(--cream); color: var(--ink); border: 1px solid var(--cream-dark); }
+  .guarantee-note { text-align: center; margin-top: 28px; font-size: 14px; color: var(--ink-soft); }
+  .guarantee-note strong { color: var(--ink); }
+
+  /* FAQ */
+  .faq { background: var(--white); }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 900px; margin: 0 auto; }
+  .faq-item { background: var(--cream); border-radius: var(--r-lg); padding: 24px; }
+  .faq-item h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+  .faq-item p { font-size: 14px; color: var(--ink-mid); line-height: 1.65; }
+
+  /* FINAL CTA */
+  .final-cta { background: var(--ink); padding: 100px 5vw; text-align: center; }
+  .final-cta h2 { color: var(--white); }
+  .final-cta p { color: rgba(255,255,255,0.6); font-size: 17px; font-weight: 300; margin: 16px auto 40px; max-width: 500px; line-height: 1.65; }
+  .final-cta .btn-primary { font-size: 17px; padding: 17px 44px; }
+  .final-cta .urgency { color: rgba(255,255,255,0.4); font-size: 13px; margin-top: 20px; }
+
+  /* FOOTER */
+  footer { background: var(--ink); border-top: 1px solid rgba(255,255,255,0.08); padding: 32px 5vw; display: flex; align-items: center; justify-content: space-between; }
+  footer .logo { color: var(--white); }
+  footer p { font-size: 13px; color: rgba(255,255,255,0.35); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-card { display: none; }
+    .curriculum-grid, .faq-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; max-width: 440px; }
+    .instructor-inner { grid-template-columns: 1fr; }
+    .instructor-img { max-width: 300px; margin: 0 auto; }
+    .nav-links { display: none; }
+    .tracks-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .tracks-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">Scale<span>Up</span></a>
+  <ul class="nav-links">
+    <li><a href="#tracks">Courses</a></li>
+    <li><a href="#curriculum">Curriculum</a></li>
+    <li><a href="#testimonials">Results</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <a class="nav-cta" href="#pricing">Enroll Now →</a>
+</nav>
+
+<!-- HERO -->
+<section style="padding:0;">
+<div class="hero">
+  <div>
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      Next cohort starts June 9 — 12 seats left
+    </div>
+    <h1>One Platform. <em>Four Tracks.</em> Every Skill Employers Want.</h1>
+    <p class="hero-sub">ScaleUp is the career-focused learning platform for students and professionals ready to master digital marketing, AI, business finance, and data science — with real projects, live coaching, and a portfolio to prove it.</p>
+    <div class="hero-cta-row">
+      <a class="btn-primary" href="#pricing">Enroll Now — From $197</a>
+      <a class="btn-ghost" href="#tracks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="10,8 15,12 10,16"/></svg>
+        Browse all tracks
+      </a>
+    </div>
+    <div class="hero-trust">
+      <div class="hero-avatars">
+        <div class="hero-avatar-placeholder" style="background:#d4c8f5;color:#4a3b8c;">ST</div>
+        <div class="hero-avatar-placeholder" style="background:#c8e6d4;color:#1a6b3c;">MK</div>
+        <div class="hero-avatar-placeholder" style="background:#fcd9c8;color:#8b3a1a;">JL</div>
+        <div class="hero-avatar-placeholder" style="background:#cce4f6;color:#1a4b7a;">AR</div>
+      </div>
+      <p class="hero-trust-text"><strong>2,400+ students</strong> · 4.9★ average rating</p>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="hero-card-header">
+      <p>Featured track</p>
+      <h3>Digital Marketing Mastery — 8-Week Program</h3>
+    </div>
+    <div class="hero-card-body">
+      <div class="module-row">
+        <div class="module-icon" style="background:#fdeee7;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e8531a" stroke-width="2"><path d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/></svg>
+        </div>
+        <div><h4>SEO &amp; Content Strategy</h4><p>Rank on Google and create content that converts</p></div>
+      </div>
+      <div class="module-row">
+        <div class="module-icon" style="background:#e3f5f2;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1a7a6e" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div><h4>Paid Ads (Meta &amp; Google)</h4><p>Launch campaigns that actually generate ROI</p></div>
+      </div>
+      <div class="module-row">
+        <div class="module-icon" style="background:#fef5e1;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c8870a" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+        </div>
+        <div><h4>Analytics &amp; GA4</h4><p>Dashboards and decisions driven by data</p></div>
+      </div>
+      <div class="module-row">
+        <div class="module-icon" style="background:#f0eafb;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#6d3acd" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div><h4>Email &amp; Social Media</h4><p>Build audiences and nurture them to purchase</p></div>
+      </div>
+      <div class="module-row">
+        <div class="module-icon" style="background:#e6f0fb;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1a5fa8" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        </div>
+        <div><h4>AI-Powered Marketing</h4><p>ChatGPT, Claude &amp; Midjourney for campaigns</p></div>
+      </div>
+    </div>
+    <div class="hero-card-footer">
+      <p>🎓 Certificate of completion included</p>
+      <span class="badge-seats">12 seats left</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- LOGOS -->
+<div class="logos-bar">
+  <p>Graduates now working at</p>
+  <div class="logos-row">
+    <span class="logo-pill">Shopify</span>
+    <span class="logo-pill">HubSpot</span>
+    <span class="logo-pill">Hootsuite</span>
+    <span class="logo-pill">Deloitte Digital</span>
+    <span class="logo-pill">Lululemon</span>
+    <span class="logo-pill">Amazon</span>
+  </div>
+</div>
+
+<!-- TRACKS -->
+<section class="tracks" id="tracks">
+<div class="section-inner">
+  <span class="section-tag purple">All course tracks</span>
+  <h2>Choose your path. Master your future.</h2>
+  <p class="section-sub">Four specialist tracks, each built around real-world skills and a career-ready portfolio. Pick one — or bundle them all.</p>
+  <div class="tracks-grid">
+
+    <div class="track-card track-marketing">
+      <div class="track-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#c23f0e" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <h3>Marketing &amp; Social Media</h3>
+      <p>SEO, paid ads, email, content strategy, and social growth — the full digital marketing stack.</p>
+      <div class="track-meta">
+        <span class="track-pill">8 weeks · 32 lessons</span>
+        <span class="track-arrow">→</span>
+      </div>
+    </div>
+
+    <div class="track-card track-ai">
+      <div class="track-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#6d3acd" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="8.5" cy="10" r="1.5"/><path d="M13 10h3"/><path d="M13 13h3"/></svg>
+      </div>
+      <h3>AI &amp; Tech Skills</h3>
+      <p>Prompt engineering, AI tools for productivity, automation workflows, and building with no-code AI platforms.</p>
+      <div class="track-meta">
+        <span class="track-pill">6 weeks · 24 lessons</span>
+        <span class="track-arrow">→</span>
+      </div>
+    </div>
+
+    <div class="track-card track-finance">
+      <div class="track-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#c8870a" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      <h3>Business &amp; Finance</h3>
+      <p>Financial literacy, business modeling, budgeting, reading statements, and pitching to investors or stakeholders.</p>
+      <div class="track-meta">
+        <span class="track-pill">6 weeks · 26 lessons</span>
+        <span class="track-arrow">→</span>
+      </div>
+    </div>
+
+    <div class="track-card track-data">
+      <div class="track-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1a5fa8" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      </div>
+      <h3>Data Science &amp; Coding</h3>
+      <p>Python basics, data analysis with pandas, SQL, data visualization, and building dashboards from scratch.</p>
+      <div class="track-meta">
+        <span class="track-pill">10 weeks · 40 lessons</span>
+        <span class="track-arrow">→</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="outcomes" id="outcomes">
+<div class="section-inner">
+  <span class="section-tag">What you'll achieve</span>
+  <h2>Skills employers are <em>actually</em> paying for</h2>
+  <p class="section-sub">Every module is built around a job-ready deliverable. You graduate with a portfolio, not just notes.</p>
+  <div class="outcomes-grid">
+    <div class="outcome-card">
+      <div class="outcome-icon" style="background:#fdeee7;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#e8531a" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      </div>
+      <h3>Launch Live Campaigns</h3>
+      <p>Run real Meta and Google Ads with a practice budget. Graduate with campaign screenshots, not hypotheticals.</p>
+    </div>
+    <div class="outcome-card">
+      <div class="outcome-icon" style="background:#e3f5f2;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1a7a6e" stroke-width="2"><polyline points="23,6 13.5,15.5 8.5,10.5 1,18"/><polyline points="17,6 23,6 23,12"/></svg>
+      </div>
+      <h3>Rank on Google</h3>
+      <p>Build an SEO strategy from scratch. Conduct keyword research and optimize content that earns organic traffic.</p>
+    </div>
+    <div class="outcome-card">
+      <div class="outcome-icon" style="background:#fef5e1;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#c8870a" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <h3>Read the Data</h3>
+      <p>Set up GA4, build a reporting dashboard, and translate numbers into strategic decisions stakeholders trust.</p>
+    </div>
+    <div class="outcome-card">
+      <div class="outcome-icon" style="background:#f0eafb;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#6d3acd" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      </div>
+      <h3>Land the Opportunity</h3>
+      <p>A polished portfolio and LinkedIn profile that gets you interviews — or your first freelance client brief.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CURRICULUM -->
+<section class="curriculum" id="curriculum">
+<div class="section-inner">
+  <span class="section-tag amber">Featured: Digital Marketing Track</span>
+  <h2>8 modules. Zero fluff. All signal.</h2>
+  <p class="section-sub">The flagship Digital Marketing track — a clear 8-week roadmap with live workshops, real projects, and instructor feedback every step of the way.</p>
+  <div class="curriculum-grid">
+    <div class="module-card">
+      <div class="module-num">01</div>
+      <div>
+        <h3>Digital Marketing Foundations</h3>
+        <p>Full-funnel framework, buyer psychology, and how every channel works together in a modern strategy.</p>
+        <div class="module-topics"><span class="topic-chip">Funnel mapping</span><span class="topic-chip">Audience research</span><span class="topic-chip">Channel strategy</span></div>
+      </div>
+    </div>
+    <div class="module-card">
+      <div class="module-num">02</div>
+      <div>
+        <h3>SEO &amp; Content Marketing</h3>
+        <p>Keyword strategy, on-page optimization, content briefs, and link building that actually works.</p>
+        <div class="module-topics"><span class="topic-chip">Keyword research</span><span class="topic-chip">On-page SEO</span><span class="topic-chip">Content briefs</span></div>
+      </div>
+    </div>
+    <div class="module-card">
+      <div class="module-num">03</div>
+      <div>
+        <h3>Social Media Strategy</h3>
+        <p>Platform playbooks for Instagram, LinkedIn, and TikTok. Organic growth and community building.</p>
+        <div class="module-topics"><span class="topic-chip">Content calendars</span><span class="topic-chip">Engagement</span><span class="topic-chip">Brand voice</span></div>
+      </div>
+    </div>
+    <div class="module-card">
+      <div class="module-num">04</div>
+      <div>
+        <h3>Meta &amp; Google Ads</h3>
+        <p>Campaign structure, audience targeting, ad copywriting, and budget optimization — using real accounts.</p>
+        <div class="module-topics"><span class="topic-chip">Campaign setup</span><span class="topic-chip">Ad creative</span><span class="topic-chip">Bidding strategy</span></div>
+      </div>
+    </div>
+    <div class="module-card">
+      <div class="module-num">05</div>
+      <div>
+        <h3>Email Marketing &amp; Automation</h3>
+        <p>Welcome flows, nurture campaigns, segmentation, and deliverability best practices.</p>
+        <div class="module-topics"><span class="topic-chip">Klaviyo / Mailchimp</span><span class="topic-chip">Segmentation</span><span class="topic-chip">A/B testing</span></div>
+      </div>
+    </div>
+    <div class="module-card">
+      <div class="module-num">06</div>
+      <div>
+        <h3>Analytics &amp; Reporting</h3>
+        <p>Google Analytics 4 from scratch. Build dashboards, understand attribution, and present findings.</p>
+        <div class="module-topics"><span class="topic-chip">GA4 setup</span><span class="topic-chip">Looker Studio</span><span class="topic-chip">Attribution</span></div>
+      </div>
+    </div>
+    <div class="module-card">
+      <div class="module-num">07</div>
+      <div>
+        <h3>Conversion Rate Optimization</h3>
+        <p>Landing page psychology, A/B testing methodology, and turning existing traffic into more revenue.</p>
+        <div class="module-topics"><span class="topic-chip">Heatmaps</span><span class="topic-chip">A/B testing</span><span class="topic-chip">Copywriting</span></div>
+      </div>
+    </div>
+    <div class="module-card">
+      <div class="module-num">08</div>
+      <div>
+        <h3>Capstone: Real Campaign Project</h3>
+        <p>Apply everything to a real or mock brand. Build a full-funnel strategy, launch a campaign, and present results.</p>
+        <div class="module-topics"><span class="topic-chip">Portfolio piece</span><span class="topic-chip">Live feedback</span><span class="topic-chip">Certificate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- INSTRUCTOR -->
+<section class="instructor">
+<div class="instructor-inner">
+  <div>
+    <div class="instructor-img">
+      <div class="instructor-img-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="1.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div class="instructor-badge">
+        <p>Jordan Kim</p>
+        <p>Lead Instructor — Former Head of Growth @ Hootsuite</p>
+      </div>
+    </div>
+  </div>
+  <div>
+    <span class="section-tag">Meet your instructor</span>
+    <h2>Learn from someone who has built real campaigns</h2>
+    <div class="stat-row">
+      <div class="stat-box"><div class="num">$40M+</div><div class="lbl">Ad spend managed</div></div>
+      <div class="stat-box"><div class="num">11 yrs</div><div class="lbl">Industry experience</div></div>
+      <div class="stat-box"><div class="num">2,400+</div><div class="lbl">Students taught</div></div>
+    </div>
+    <p class="instructor-bio">Jordan has led growth teams at Hootsuite, two Y Combinator startups, and consulted for brands like Mountain Equipment Co-op and Bench Accounting. After watching talented grads struggle to break in — not from lack of effort, but lack of practical training — Jordan built ScaleUp to bridge that gap. Every lesson is grounded in real campaigns, real data, and real outcomes.</p>
+  </div>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+<div class="section-inner">
+  <span class="section-tag accent">Student results</span>
+  <h2>Real outcomes from real people like you</h2>
+  <p class="section-sub">From first-year students to 10-year veterans, ScaleUp graduates have one thing in common: they got the opportunity they wanted.</p>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"I was a communications grad with zero actual marketing skills. After ScaleUp, I had a portfolio with two live campaigns and landed a digital marketing coordinator role within 6 weeks of graduating."</p>
+      <div class="testimonial-author">
+        <div class="avatar" style="background:#fdeee7;color:#8b3a1a;">ST</div>
+        <div>
+          <h4>Sofia T. — Marketing Track</h4>
+          <p>Digital Marketing Coordinator, Vancouver</p>
+          <span class="result-tag" style="background:#e3f5f2;color:#1a7a6e;">Got hired in 6 weeks ✓</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"I did the AI &amp; Tech track alongside my job. Within a month I automated half my manual workflows and proposed a tool that saved our team 6 hours a week. My manager noticed immediately."</p>
+      <div class="testimonial-author">
+        <div class="avatar" style="background:#f0eafb;color:#3e1a8a;">PR</div>
+        <div>
+          <h4>Priya R. — AI &amp; Tech Track</h4>
+          <p>Operations Manager, Toronto</p>
+          <span class="result-tag" style="background:#f0eafb;color:#3e1a8a;">Promoted within 3 months ✓</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"The Data Science track was intimidating but the curriculum starts from true zero. I can now write SQL queries, build dashboards in Looker, and I got a business analyst interview I'd never have qualified for before."</p>
+      <div class="testimonial-author">
+        <div class="avatar" style="background:#e6f0fb;color:#0c3566;">JL</div>
+        <div>
+          <h4>James L. — Data Science Track</h4>
+          <p>Junior Business Analyst, Seattle</p>
+          <span class="result-tag" style="background:#e6f0fb;color:#0c3566;">Career switch successful ✓</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+<div class="section-inner">
+  <span class="section-tag" style="text-align:center;display:block;">Pricing</span>
+  <h2 style="text-align:center;">One course or all five — you choose</h2>
+  <p class="section-sub" style="text-align:center;margin:0 auto 48px;">One-time payment. Lifetime access. 14-day money-back guarantee.</p>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <h3>Single Track</h3>
+      <div class="price">$197</div>
+      <div class="price-period">one-time · or 3 × $69</div>
+      <p class="price-note">Choose any one track</p>
+      <ul>
+        <li>All modules + video lessons</li>
+        <li>Downloadable templates &amp; swipe files</li>
+        <li>Private student community</li>
+        <li>Certificate of completion</li>
+        <li>Lifetime access + future updates</li>
+      </ul>
+      <a class="btn-pricing secondary" href="#">Enroll — Self-Paced</a>
+    </div>
+    <div class="pricing-card featured">
+      <span class="popular-badge">Most popular</span>
+      <h3>Cohort + Coaching</h3>
+      <div class="price">$397</div>
+      <div class="price-period">one-time · or 3 × $139</div>
+      <p class="price-note">Live cohort starts June 9</p>
+      <ul>
+        <li>Everything in Single Track</li>
+        <li>8 weekly live sessions with Jordan</li>
+        <li>Personal campaign feedback</li>
+        <li>1-on-1 portfolio review session</li>
+        <li>Job &amp; client referral network</li>
+        <li>LinkedIn profile audit</li>
+      </ul>
+      <a class="btn-pricing primary" href="#">Enroll Now — Cohort</a>
+    </div>
+    <div class="pricing-card">
+      <h3>All-Access Bundle</h3>
+      <div class="price">$597</div>
+      <div class="price-period">one-time · or 3 × $199</div>
+      <p class="price-note">All 4 tracks · save $191</p>
+      <ul>
+        <li>All 4 tracks unlocked immediately</li>
+        <li>Marketing, AI, Finance &amp; Data Science</li>
+        <li>4 certificates of completion</li>
+        <li>Priority community access</li>
+        <li>Lifetime access + all future tracks</li>
+        <li>Annual live Q&amp;A with Jordan</li>
+      </ul>
+      <a class="btn-pricing secondary" href="#">Get All-Access</a>
+    </div>
+  </div>
+  <p class="guarantee-note">🛡️ <strong>14-day money-back guarantee.</strong> Complete the first two modules — if you don't feel it's worth it, we'll refund you in full. No questions asked.</p>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+<div class="section-inner">
+  <h2 style="text-align:center;margin-bottom:12px;">Frequently asked questions</h2>
+  <p class="section-sub" style="text-align:center;margin:0 auto 48px;">Honest answers to the questions most people are actually thinking.</p>
+  <div class="faq-grid">
+    <div class="faq-item">
+      <h3>I'm super busy. How much time does this take?</h3>
+      <p>Plan for 4–6 hours per week. Lessons are pre-recorded so you work on your schedule. Live cohort sessions are 90-minute weekly Zooms, always recorded.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Which track should I start with?</h3>
+      <p>Most students start with Marketing &amp; Social Media or AI &amp; Tech — they have the widest immediate career applicability. If you're more analytically inclined, Data Science is a strong choice. Not sure? Email us.</p>
+    </div>
+    <div class="faq-item">
+      <h3>I've never coded or run an ad. Is this too advanced?</h3>
+      <p>Not at all. Every track starts from zero — no prior knowledge assumed. The Data Science track teaches Python from the very first variable; Marketing starts before you've ever logged into Ads Manager.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How is this different from free YouTube content?</h3>
+      <p>Structure, accountability, and feedback. Free content is scattered and teaches tools, not strategy. ScaleUp gives you a roadmap, live coaching, and real portfolio deliverables that prove your skills to employers.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Will this actually help me get a job or clients?</h3>
+      <p>81% of cohort graduates report landing a marketing role, new job, or first freelance client within 90 days of completing their track. The portfolio deliverable is what makes the difference in interviews.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I upgrade from a Single Track to All-Access later?</h3>
+      <p>Yes — email us within 60 days of purchase and we'll apply your original payment as credit toward the All-Access Bundle. No need to pay twice.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2>Your next opportunity is waiting. Are you?</h2>
+  <p>The June 9 cohort has 12 seats remaining. Once they're gone, the next cohort is September. Don't wait nine months.</p>
+  <a class="btn-primary" href="#pricing">Enroll in ScaleUp — Cohort Starts June 9</a>
+  <p class="urgency">⏳ Early-bird pricing ends May 31 · 14-day money-back guarantee · 4 tracks available</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a class="logo" href="#">Scale<span style="color:var(--accent);">Up</span></a>
+  <p>© 2026 ScaleUp Digital Education. All rights reserved.</p>
+  <p style="font-size:13px;color:rgba(255,255,255,0.35);">Privacy · Terms</p>
+</footer>
+
+</body>
+</html>
